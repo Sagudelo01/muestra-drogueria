@@ -7,8 +7,17 @@
 <meta name="description" content="Página de ejemplo para una droguería de barrio en Pereira: domicilios por WhatsApp, inyectología, toma de presión, horario y ubicación. Negocio ficticio.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2E6B57">
+<link rel="canonical" href="https://sagudelo01.github.io/muestra-drogueria/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:url" content="https://sagudelo01.github.io/muestra-drogueria/">
 <meta property="og:title" content="Droguería Yarumo · Página de ejemplo">
-<meta property="og:description" content="Muestra de página web para una droguería de barrio. Negocio ficticio.">
+<meta property="og:description" content="Muestra de página web para una droguería de barrio: domicilios por WhatsApp, inyectología, toma de presión y horario. Negocio ficticio.">
+<meta property="og:image" content="https://sagudelo01.github.io/muestra-drogueria/vista-previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Droguería Yarumo, página de ejemplo hecha por Santiago Agudelo">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,7 +57,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 
 /* Aviso de ejemplo */
 .aviso { background: var(--ink); color: #F4EEE4; font-size: .84rem; line-height: 1.4; }
-.aviso .wrap { display: flex; gap: .65rem; align-items: center; padding-block: .6rem; }
+.aviso .wrap { display: flex; gap: .65rem; align-items: center; padding-block: .5rem; }
+.aviso span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .aviso b { flex: none; background: var(--sun); color: var(--ink); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; padding: .22rem .5rem; border-radius: 4px; }
 
 /* Encabezado */
@@ -174,8 +184,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 .pie strong { color: var(--ink); }
 
 /* WhatsApp flotante y barra de pedido */
-.fab { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 20; display: inline-flex; align-items: center; gap: .5rem; padding: .85rem 1.15rem; border-radius: 999px; background: var(--leaf); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 12px 26px -10px rgba(31, 77, 62, .7); transition: opacity .2s, transform .2s; }
+.fab { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 20; display: inline-flex; align-items: center; gap: .5rem; padding: .85rem 1.15rem; border-radius: 999px; background: var(--leaf); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 12px 26px -10px rgba(31, 77, 62, .7); transition: opacity .2s, transform .2s, visibility .2s; }
 .fab svg { width: 24px; height: 24px; }
+@media (max-width: 51.99rem) {
+  .js body:not(.mostrar-fab) .fab { opacity: 0; transform: translateY(12px); pointer-events: none; visibility: hidden; }
+}
 .con-pedido .fab { opacity: 0; transform: translateY(12px); pointer-events: none; visibility: hidden; }
 .pedido { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--ink); color: #fff; box-shadow: 0 -10px 30px -14px rgba(0, 0, 0, .45); transform: translateY(110%); visibility: hidden; transition: transform .25s ease, visibility .25s; }
 .pedido.visible { transform: none; visibility: visible; }
@@ -232,7 +245,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 </svg>
 
 <div class="aviso" role="note">
-  <div class="wrap"><b>Ejemplo</b><span>Esta es una página de muestra. La droguería, la dirección y los datos de contacto son ficticios.</span></div>
+  <div class="wrap"><b>Ejemplo</b><span>Página de muestra · negocio ficticio</span></div>
 </div>
 
 <header class="top">
@@ -247,7 +260,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
       <a href="#horario">Horario</a>
       <a href="#ubicacion">Ubicación</a>
     </nav>
-    <a class="btn btn--wa btn--sm" href="https://wa.me/?text=Hola%2C%20Droguer%C3%ADa%20Yarumo." data-wa="general"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir</a>
+    <a class="btn btn--wa btn--sm" href="https://wa.me/573015256172?text=%5BMensaje%20de%20prueba%20%C2%B7%20p%C3%A1gina%20de%20ejemplo%5D%0AHola%2C%20Droguer%C3%ADa%20Yarumo.%20Quiero%20hacer%20un%20pedido." data-wa="general"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir</a>
   </div>
 </header>
 
@@ -259,7 +272,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
         <h1>Cuidarte queda <mark>a la vuelta de la esquina</mark>.</h1>
         <p class="hero__lead">Pide por WhatsApp y te lo llevamos a la casa, o pasa por tu inyección o tu toma de presión. Te atendemos como vecinos.</p>
         <div class="hero__cta">
-          <a class="btn btn--wa" href="https://wa.me/?text=Hola%2C%20Droguer%C3%ADa%20Yarumo." data-wa="general"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir por WhatsApp</a>
+          <a class="btn btn--wa" href="https://wa.me/573015256172?text=%5BMensaje%20de%20prueba%20%C2%B7%20p%C3%A1gina%20de%20ejemplo%5D%0AHola%2C%20Droguer%C3%ADa%20Yarumo.%20Quiero%20hacer%20un%20pedido." data-wa="general"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir por WhatsApp</a>
           <a class="btn btn--linea" href="#horario">Ver horario</a>
         </div>
         <div class="estado" id="estado" aria-live="polite">
@@ -339,20 +352,20 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
           <div class="serv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h13l-1.2 11.1a1 1 0 0 1-1 .9H9.2a1 1 0 0 1-1-.9z"/><path d="M10.5 8V7a3 3 0 0 1 6 0v1"/><path d="M2 11h3M3 15h3"/></svg></div>
           <h3>Domicilios en el barrio</h3>
           <p>Escríbenos qué necesitas y te confirmamos disponibilidad, valor del domicilio y tiempo de entrega antes de enviarlo.</p>
-          <a class="serv__link" href="https://wa.me/?text=Hola%2C%20quiero%20pedir%20un%20domicilio." data-wa="domicilio">Pedir un domicilio <span aria-hidden="true">→</span></a>
+          <a class="serv__link" href="https://wa.me/573015256172?text=%5BMensaje%20de%20prueba%20%C2%B7%20p%C3%A1gina%20de%20ejemplo%5D%0AHola%2C%20quiero%20pedir%20un%20domicilio.%20%C2%BFMe%20confirman%20si%20tienen%20lo%20que%20necesito%3F" data-wa="domicilio">Pedir un domicilio <span aria-hidden="true">→</span></a>
         </article>
         <article class="serv" style="--tono: var(--clay-50); --tinta: var(--clay)">
           <div class="serv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3a2.4 2.4 0 0 1-3.4 0l-.6-.6a2.4 2.4 0 0 1 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></div>
           <h3>Inyectología</h3>
           <p class="serv__req">Requiere fórmula médica</p>
           <p>Aplicación de inyecciones en un espacio privado y limpio. Trae tu fórmula médica vigente.</p>
-          <a class="serv__link" href="https://wa.me/?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20inyectolog%C3%ADa." data-wa="inyectologia">Preguntar por inyectología <span aria-hidden="true">→</span></a>
+          <a class="serv__link" href="https://wa.me/573015256172?text=%5BMensaje%20de%20prueba%20%C2%B7%20p%C3%A1gina%20de%20ejemplo%5D%0AHola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20servicio%20de%20inyectolog%C3%ADa.%20Tengo%20la%20f%C3%B3rmula%20m%C3%A9dica." data-wa="inyectologia">Preguntar por inyectología <span aria-hidden="true">→</span></a>
         </article>
         <article class="serv" style="--tono: var(--sun-50); --tinta: #8A6417">
           <div class="serv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6 12 20l-7.5-7.4A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 7.5 6"/><path d="M3.5 12h4l1.5-3 3 6 1.5-3h7"/></svg></div>
           <h3>Toma de presión</h3>
           <p>Pasa dentro del horario y te tomamos la presión arterial. Te anotamos el resultado para que lo lleves a tu control médico; no reemplaza la consulta.</p>
-          <a class="serv__link" href="https://wa.me/?text=Hola%2C%20quiero%20pasar%20para%20la%20toma%20de%20presi%C3%B3n." data-wa="presion">Preguntar por la toma de presión <span aria-hidden="true">→</span></a>
+          <a class="serv__link" href="https://wa.me/573015256172?text=%5BMensaje%20de%20prueba%20%C2%B7%20p%C3%A1gina%20de%20ejemplo%5D%0AHola%2C%20%C2%BFen%20qu%C3%A9%20horario%20puedo%20pasar%20para%20la%20toma%20de%20presi%C3%B3n%3F" data-wa="presion">Preguntar por la toma de presión <span aria-hidden="true">→</span></a>
         </article>
       </div>
     </div>
@@ -506,19 +519,19 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
         <h2 id="t-cierre">¿Te hace falta algo?</h2>
         <p style="margin-top:.6rem">Escríbenos por WhatsApp y te ayudamos. Respondemos dentro del horario de atención.</p>
       </div>
-      <a class="btn btn--sol" href="https://wa.me/?text=Hola%2C%20Droguer%C3%ADa%20Yarumo." data-wa="general"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
+      <a class="btn btn--sol" href="https://wa.me/573015256172?text=%5BMensaje%20de%20prueba%20%C2%B7%20p%C3%A1gina%20de%20ejemplo%5D%0AHola%2C%20Droguer%C3%ADa%20Yarumo.%20Quiero%20hacer%20un%20pedido." data-wa="general"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
     </section>
   </div>
 </main>
 
 <footer class="pie">
   <div class="wrap">
-    <p><strong>Esta es una página de ejemplo.</strong> Droguería Yarumo no existe: el nombre, la dirección, el horario y los datos de contacto son ficticios y sirven para mostrar cómo puede verse la página web de una droguería de barrio.</p>
+    <p><strong>Esta es una página de ejemplo.</strong> Droguería Yarumo no existe: el nombre, la dirección y el horario son ficticios y sirven para mostrar cómo puede verse la página web de una droguería de barrio. Los botones de WhatsApp llevan al número de Santiago Agudelo, autor de la página.</p>
     <p>Diseño y desarrollo: Santiago Agudelo, desarrollador web en Pereira.</p>
   </div>
 </footer>
 
-<a class="fab" href="https://wa.me/?text=Hola%2C%20Droguer%C3%ADa%20Yarumo." data-wa="general" aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir</a>
+<a class="fab" href="https://wa.me/573015256172?text=%5BMensaje%20de%20prueba%20%C2%B7%20p%C3%A1gina%20de%20ejemplo%5D%0AHola%2C%20Droguer%C3%ADa%20Yarumo.%20Quiero%20hacer%20un%20pedido." data-wa="general" aria-label="Escribir por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir</a>
 
 <div class="pedido" id="pedido">
   <div class="pedido__in">
@@ -533,7 +546,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
 <script>
 (() => {
   // Datos del negocio
-  const NUMERO = ''; // WhatsApp con indicativo y sin "+", ej. 573001234567. Vacío: el visitante elige el chat.
+  const NUMERO = '573015256172'; // WhatsApp con indicativo y sin "+". En esta muestra: número de Santiago Agudelo.
   const NEGOCIO = 'Droguería Yarumo';
   const PRUEBA = '[Mensaje de prueba · página de ejemplo]\n'; // Quitar al usar con un negocio real
   const HORARIO = { semana: [7 * 60, 21 * 60], domingo: [8 * 60, 13 * 60] }; // minutos; los festivos usan el de domingo
@@ -602,6 +615,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; let
   };
   pintarEstado();
   setInterval(pintarEstado, 60e3);
+
+  // En celular, el botón flotante aparece cuando el botón principal de la portada sale de la pantalla
+  new IntersectionObserver(([e]) => {
+    document.body.classList.toggle('mostrar-fab', !e.isIntersecting && e.boundingClientRect.top < 0);
+  }).observe(document.querySelector('.hero__cta'));
 
   // Pedido por WhatsApp
   const lista = document.getElementById('lista-productos');
